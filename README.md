@@ -1,8 +1,20 @@
 # ⚓ Batalla Naval — Spring Boot + MVP
 
+![Demo: dos sesiones sincronizadas en tiempo real](docs/capturas/demo.gif)
+
 Aplicación web de batalla naval contra la máquina, desarrollada como obligatorio de **Diseño de Aplicaciones** (Universidad ORT Uruguay, 2026). El foco del proyecto está en el **diseño orientado a objetos**: experto, división lógica en capas y polimorfismo con patrones de diseño.
 
 Permite crear batallas configurando tablero, flota y táctica de la máquina, desplegar los barcos, jugar por rondas y seguir el estado de todas las batallas desde una sala de operaciones que se actualiza en tiempo real.
+
+## Capturas
+
+| Sala de Operaciones | Nueva batalla |
+|---|---|
+| ![Sala de Operaciones](docs/capturas/sala.png) | ![Nueva batalla](docs/capturas/nueva-batalla.png) |
+
+| Despliegue | Combate |
+|---|---|
+| ![Despliegue](docs/capturas/despliegue.png) | ![Combate](docs/capturas/combate.png) |
 
 ## Funcionalidades
 
