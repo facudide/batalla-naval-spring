@@ -1,0 +1,24 @@
+/* Estilos propios de la pantalla de la batalla (CU03). Lo común está en estilos.css. */
+
+.batalla-datos {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.batalla-ronda {
+  font-size: 18px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--crema);
+}
+
+.batalla-tablero {
+  min-height: 420px;
+}
+
+.batalla-acciones {
+  display: flex;
+  justify-content: center;
+  margin-top: 18px;
+}

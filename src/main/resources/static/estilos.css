@@ -1,0 +1,484 @@
+/* Estilos compartidos de todas las vistas (estetica naval). */
+
+:root {
+  --mar-profundo: #0b1d33;
+  --mar-oscuro: #12304f;
+  --mar-medio: #1f4e79;
+  --azul-boton: #1f6fb2;
+  --azul-boton-hover: #175a92;
+  --crema: #f4ecd8;
+  --papel: #faf6ec;
+  --papel-alterno: #f0e9d6;
+  --borde: #d8cfb6;
+  --texto: #1d2b3a;
+  --verde: #2e8b3d;
+  --verde-boton: #2f9e44;
+  --verde-boton-hover: #278a3a;
+  --rojo: #c0392b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  color: var(--texto);
+  background:
+    radial-gradient(ellipse at 20% 0%, rgba(60, 120, 180, 0.35), transparent 55%),
+    radial-gradient(ellipse at 85% 10%, rgba(40, 90, 140, 0.30), transparent 50%),
+    linear-gradient(180deg, #0a1a2e 0%, #10294a 55%, #0b1d33 100%);
+  background-attachment: fixed;
+}
+
+/* ---------- Encabezado ---------- */
+.encabezado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 18px 40px;
+  background: linear-gradient(180deg, #0d2742, #091a2e);
+  border-bottom: 3px solid #b99a4b;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+}
+
+.encabezado-marca {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.encabezado-ancla {
+  font-size: 54px;
+  line-height: 1;
+  color: var(--crema);
+}
+
+.encabezado-titulo {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 38px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--crema);
+}
+
+.encabezado-subtitulo {
+  margin: 4px 0 0;
+  font-size: 14px;
+  letter-spacing: 3px;
+  color: #c9d6e4;
+}
+
+.encabezado-lema {
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-align: right;
+  color: #c9d6e4;
+}
+
+/* ---------- Panel principal ---------- */
+.contenedor {
+  max-width: 1200px;
+  margin: 28px auto;
+  padding: 0 20px;
+}
+
+.panel {
+  background: var(--papel);
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+  border: 1px solid var(--borde);
+}
+
+/* ---------- Tarjetas de resumen ---------- */
+.resumen {
+  display: flex;
+  align-items: stretch;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.tarjeta {
+  flex: 1 1 200px;
+  padding: 18px 20px;
+  text-align: center;
+  background: #fff;
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+.tarjeta-titulo {
+  margin: 0 0 8px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--texto);
+}
+
+.tarjeta-valor {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 52px;
+  font-weight: bold;
+  line-height: 1.1;
+}
+
+.tarjeta-subtitulo {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: #6b7785;
+}
+
+.valor-ganadas {
+  color: var(--verde);
+}
+
+.valor-perdidas {
+  color: var(--rojo);
+}
+
+.valor-exito {
+  color: var(--mar-medio);
+}
+
+/* ---------- Botones ---------- */
+.boton {
+  padding: 12px 22px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+.boton:active {
+  transform: scale(0.98);
+}
+
+.boton-verde {
+  background: var(--verde-boton);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+}
+
+.boton-verde:hover {
+  background: var(--verde-boton-hover);
+}
+
+.boton-azul {
+  background: var(--azul-boton);
+}
+
+.boton-azul:hover {
+  background: var(--azul-boton-hover);
+}
+
+.boton-grande {
+  flex: 1 1 220px;
+  min-height: 90px;
+  font-size: 20px;
+}
+
+/* ---------- Listado de batallas ---------- */
+.seccion-titulo {
+  margin: 30px 0 14px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 22px;
+  color: var(--mar-oscuro);
+}
+
+.tabla-contenedor {
+  overflow-x: auto;
+  border-radius: 10px;
+  border: 1px solid var(--borde);
+}
+
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--papel);
+}
+
+.tabla thead th {
+  padding: 12px 10px;
+  font-size: 14px;
+  text-align: center;
+  color: var(--crema);
+  background: var(--mar-oscuro);
+}
+
+.tabla thead th:first-child {
+  text-align: left;
+  padding-left: 16px;
+}
+
+.tabla tbody td {
+  padding: 12px 10px;
+  text-align: center;
+  border-top: 1px solid var(--borde);
+}
+
+.tabla tbody td:first-child {
+  text-align: left;
+  padding-left: 16px;
+  font-weight: 600;
+}
+
+.tabla tbody tr:nth-child(even) {
+  background: var(--papel-alterno);
+}
+
+.tabla-vacia {
+  color: #7a7a7a;
+  font-style: italic;
+}
+
+/* ---------- Pildora de estado ---------- */
+.estado {
+  display: inline-block;
+  padding: 4px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 999px;
+}
+
+.estado-ganada {
+  background: #d4edda;
+  color: #1e6b32;
+}
+
+.estado-perdida {
+  background: #f8d7da;
+  color: #9c2a35;
+}
+
+.estado-en-combate {
+  background: #fff1c2;
+  color: #8a6100;
+}
+
+.estado-en-preparacion {
+  background: #e3e5e8;
+  color: #4b5560;
+}
+
+/* ---------- Pantallas con formulario (crearBatalla, despliegue) ---------- */
+.enlace-volver {
+  padding: 0;
+  font-size: 14px;
+  color: var(--azul-boton);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.enlace-volver:hover {
+  text-decoration: underline;
+}
+
+.pantalla-titulo {
+  margin: 14px 0 4px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 32px;
+  color: var(--mar-profundo);
+}
+
+.pantalla-ayuda {
+  margin: 0 0 22px;
+  color: #4b5560;
+}
+
+.columnas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.bloque {
+  flex: 1 1 240px;
+  padding: 18px;
+  background: #fff;
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+}
+
+.bloque-ancho {
+  flex: 2 1 380px;
+}
+
+.bloque-titulo {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 20px;
+  color: var(--mar-oscuro);
+}
+
+.bloque-ayuda {
+  margin: 4px 0 18px;
+  font-size: 13px;
+  color: #6b7480;
+}
+
+.campo-etiqueta {
+  display: block;
+  margin: 14px 0 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.campo {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 15px;
+  color: var(--texto);
+  background: var(--papel);
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+}
+
+.campo-numero {
+  width: 90px;
+}
+
+.campo-nota {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: #6b7480;
+}
+
+.aviso {
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  font-size: 13px;
+  color: var(--mar-medio);
+  background: #e6f0fa;
+  border-radius: 8px;
+}
+
+.acciones {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
+/* ---------- Desplegando la flota ---------- */
+.despliegue {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+/* Columna ancha: enlace, titulo y tableros. Se achica sin desbordar la pagina */
+.despliegue-principal {
+  flex: 1 1 600px;
+  min-width: 0;
+}
+
+/* Columna angosta: barcos, orientacion, leyenda y boton */
+.despliegue-lateral {
+  display: flex;
+  flex: 0 0 260px;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.despliegue-lateral .bloque {
+  flex: 0 0 auto;
+}
+
+.despliegue-lateral .acciones {
+  margin-top: auto;
+}
+
+.pantalla-lugar {
+  margin: 0 0 18px;
+  font-size: 16px;
+  color: #4b5560;
+}
+
+/* El ancho lo mide BattleShipBoard (ancho del contenedor) y el alto sale de aca:
+   por eso el contenedor necesita alto propio. Con id para ganarle al estilo del componente. */
+#tablero {
+  width: 100%;
+  height: 500px;
+}
+
+.tabla-barcos {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--papel);
+}
+
+.tabla-barcos td {
+  padding: 9px 10px;
+  border-top: 1px solid var(--borde);
+}
+
+.tabla-barcos tr:first-child td {
+  border-top: none;
+}
+
+.tabla-barcos td:first-child {
+  width: 40px;
+  text-align: center;
+  font-weight: 600;
+  color: var(--mar-medio);
+}
+
+.tabla-barcos .barco-seleccionado td {
+  font-weight: 600;
+  background: #cfe6f8;
+}
+
+.opciones-fila {
+  display: flex;
+  gap: 22px;
+  margin-top: 12px;
+}
+
+.opcion-radio {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.leyenda {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0;
+  padding: 10px 12px;
+  font-size: 14px;
+  color: var(--mar-medio);
+  background: #e6f0fa;
+  border-radius: 8px;
+}
+
+.leyenda-icono {
+  font-size: 18px;
+  line-height: 1.1;
+}
+
+@media (max-width: 700px) {
+  /* En pantalla angosta los dos oceanos se apilan y necesitan mas alto */
+  #tablero {
+    height: 720px;
+  }
+}
+
+/* ---------- Pie ---------- */
+.pie {
+  margin: 28px 0 24px;
+  text-align: center;
+  font-style: italic;
+  font-size: 16px;
+  color: #b8c7d9;
+}

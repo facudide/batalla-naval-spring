@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Desplegando la Flota</title>
+  <link rel="stylesheet" href="/estilos.css">
+</head>
+<body>
+  <header class="encabezado">
+    <div class="encabezado-marca">
+      <span class="encabezado-ancla">&#9875;</span>
+      <div>
+        <p class="encabezado-subtitulo">SUPERVISA. PLANIFICA. COMBATE.</p>
+      </div>
+    </div>
+    <div class="encabezado-lema">CADA BATALLA NOS ACERCA A LA VICTORIA</div>
+  </header>
+
+  <main class="contenedor">
+    <section class="panel">
+      <div class="despliegue">
+        <div class="despliegue-principal">
+          <button type="button" class="enlace-volver" id="btnVolver">&#8249; Volver a la sala de operaciones</button>
+
+          <h1 class="pantalla-titulo">&#9784; Desplegando la Flota</h1>
+          <p class="pantalla-lugar" id="lugar"></p>
+
+          <div id="tablero"></div>
+        </div>
+
+        <aside class="despliegue-lateral">
+          <div class="bloque">
+            <h2 class="bloque-titulo">&#9973; Barcos disponibles</h2>
+            <div class="tabla-contenedor">
+              <table class="tabla-barcos">
+                <tbody id="listaBarcos"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="bloque">
+            <h2 class="bloque-titulo">&#8646; Orientación</h2>
+            <div class="opciones-fila">
+              <label class="opcion-radio">
+                <input type="radio" name="orientacion" value="Horizontal" checked autocomplete="off">
+                Horizontal
+              </label>
+              <label class="opcion-radio">
+                <input type="radio" name="orientacion" value="Vertical" autocomplete="off">
+                Vertical
+              </label>
+            </div>
+          </div>
+
+          <p class="leyenda">
+            <span class="leyenda-icono">&#9432;</span>
+            <span id="leyenda"></span>
+          </p>
+
+          <div class="acciones">
+            <button type="button" class="boton boton-verde" id="btnLibrar">Librar batalla &#8250;</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <p class="pie">Grandes mares forjan grandes estrategas.</p>
+  </main>
+
+  <script src="/viewsUtils.js"></script>
+  <script type="module" src="/despliegue.js"></script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sala de Operaciones</title>
+  <link rel="stylesheet" href="/estilos.css">
+</head>
+<body>
+  <header class="encabezado">
+    <div class="encabezado-marca">
+      <span class="encabezado-ancla">&#9875;</span>
+      <div>
+        <h1 class="encabezado-titulo">Sala de Operaciones</h1>
+        <p class="encabezado-subtitulo">SUPERVISA. PLANIFICA. COMBATE.</p>
+      </div>
+    </div>
+    <div class="encabezado-lema">CADA BATALLA NOS ACERCA A LA VICTORIA</div>
+  </header>
+
+  <main class="contenedor">
+    <section class="panel">
+      <div class="resumen">
+        <div class="tarjeta">
+          <p class="tarjeta-titulo">Total de batallas ganadas</p>
+          <p class="tarjeta-valor valor-ganadas" id="ganadas">0</p>
+        </div>
+        <div class="tarjeta">
+          <p class="tarjeta-titulo">Total de batallas perdidas</p>
+          <p class="tarjeta-valor valor-perdidas" id="perdidas">0</p>
+        </div>
+        <div class="tarjeta">
+          <p class="tarjeta-titulo">Éxito de la campaña</p>
+          <p class="tarjeta-valor valor-exito" id="exito">0%</p>
+          <p class="tarjeta-subtitulo" id="exitoDetalle">(0 de 0 batallas)</p>
+        </div>
+        <button type="button" class="boton boton-verde boton-grande" id="btnNuevaBatalla">Iniciar nueva batalla</button>
+      </div>
+
+      <h2 class="seccion-titulo">&#9784; Listado de batallas</h2>
+      <div class="tabla-contenedor">
+        <table class="tabla">
+          <thead>
+            <tr>
+              <th>Lugar del combate</th>
+              <th>Dimensiones del océano</th>
+              <th>Estado</th>
+              <th>Integridad de la flota propia</th>
+              <th>Integridad de la flota enemiga</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="cuerpoBatallas"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <p class="pie">Grandes mares forjan grandes estrategas.</p>
+  </main>
+
+  <script src="/viewsUtils.js"></script>
+  <script type="module">
+    import dispatcher from '/CommandDispatcher.js';
+    import SSECommandDispatcher from '/SSECommandDispatcher.js';
+
+    // Solo estilo: texto de estado -> clase CSS de la pildora
+    const CLASE_ESTADO = {
+      'Ganada': 'estado-ganada',
+      'Perdida': 'estado-perdida',
+      'En combate': 'estado-en-combate',
+      'En preparación': 'estado-en-preparacion'
+    };
+
+    const cuerpoBatallas = document.getElementById('cuerpoBatallas');
+
+    const view = dispatcher.registerView('sala', {
+      urlInicio: '/OperationsLobby/vistaConectada',
+      urlCierre: '/OperationsLobby/vistaCerrada',
+      onError: (status, texto) => mostrarMensaje(`Error ${status}: ${texto}`),
+      onException: (msg) => mostrarMensaje(msg)
+    });
+
+    view.handler('resumen', (r) => {
+      document.getElementById('ganadas').textContent = r.wonCount;
+      document.getElementById('perdidas').textContent = r.lostCount;
+      document.getElementById('exito').textContent = r.successRate + '%';
+      document.getElementById('exitoDetalle').textContent = `(${r.wonCount} de ${r.finishedCount} batallas)`;
+    });
+
+    // Reemplaza la lista completa: se redibuja todo el cuerpo de la tabla
+    view.handler('batallas', (lista) => {
+      cuerpoBatallas.innerHTML = '';
+      lista.forEach((b, indice) => {
+        const fila = document.createElement('tr');
+        fila.appendChild(crearCelda(b.place));
+        fila.appendChild(crearCelda(`${b.columns} x ${b.rows}`));
+        fila.appendChild(crearCeldaEstado(b.state));
+        fila.appendChild(crearCelda(`${b.humanHealthyParts} / ${b.humanTotalParts}`));
+        fila.appendChild(crearCelda(`${b.enemyHealthyParts} / ${b.enemyTotalParts}`));
+        fila.appendChild(crearCeldaEntrar(indice));
+        cuerpoBatallas.appendChild(fila);
+      });
+    });
+
+    view.handler('navegar', (url) => {
+      window.location.href = url;
+    });
+
+    function crearCelda(texto) {
+      const celda = document.createElement('td');
+      celda.textContent = texto;
+      return celda;
+    }
+
+    function crearCeldaEstado(estado) {
+      const celda = document.createElement('td');
+      const pildora = document.createElement('span');
+      pildora.className = 'estado ' + (CLASE_ESTADO[estado] || '');
+      pildora.textContent = estado;
+      celda.appendChild(pildora);
+      return celda;
+    }
+
+    function crearCeldaEntrar(indice) {
+      const celda = document.createElement('td');
+      const boton = document.createElement('button');
+      boton.type = 'button';
+      boton.className = 'boton boton-azul';
+      boton.textContent = 'Entrar';
+      boton.addEventListener('click', () => {
+        dispatcher.submit('/OperationsLobby/entrar', { posBatalla: indice });
+      });
+      celda.appendChild(boton);
+      return celda;
+    }
+
+    document.getElementById('btnNuevaBatalla').addEventListener('click', () => {
+      dispatcher.submit('/OperationsLobby/iniciarNuevaBatalla', {});
+    });
+
+    dispatcher.startView(view);
+
+    new SSECommandDispatcher('/OperationsLobby/registrarSSE', dispatcher,
+      () => mostrarMensaje('Conexión cerrada'));
+  </script>
+</body>
+</html>

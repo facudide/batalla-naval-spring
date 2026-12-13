@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Preparar una nueva batalla</title>
+  <link rel="stylesheet" href="/estilos.css">
+</head>
+<body>
+  <header class="encabezado">
+    <div class="encabezado-marca">
+      <span class="encabezado-ancla">&#9875;</span>
+      <div>
+        <p class="encabezado-subtitulo">SUPERVISA. PLANIFICA. COMBATE.</p>
+      </div>
+    </div>
+    <div class="encabezado-lema">CADA BATALLA NOS ACERCA A LA VICTORIA</div>
+  </header>
+
+  <main class="contenedor">
+    <section class="panel">
+      <button type="button" class="enlace-volver" id="btnVolver">&#8249; Volver a la sala de operaciones</button>
+
+      <h1 class="pantalla-titulo">&#9784; Preparar una nueva batalla</h1>
+      <p class="pantalla-ayuda">Configure el escenario, su flota y la táctica del oponente. Luego podrá desplegar sus barcos en el tablero.</p>
+
+      <div class="columnas">
+        <div class="bloque">
+          <h2 class="bloque-titulo">&#9968; Lugar del combate</h2>
+          <p class="bloque-ayuda">Cada batalla tiene su propia historia.</p>
+
+          <label class="campo-etiqueta" for="lugar">Nombre del combate</label>
+          <input class="campo" type="text" id="lugar">
+
+          <label class="campo-etiqueta" for="tactica">Táctica de juego del oponente</label>
+          <select class="campo" id="tactica"></select>
+        </div>
+
+        <div class="bloque">
+          <h2 class="bloque-titulo">&#127754; Océano</h2>
+          <p class="bloque-ayuda">Defina el tamaño del campo de batalla.</p>
+
+          <label class="campo-etiqueta" for="columnas">Celdas horizontales (ancho)</label>
+          <input class="campo campo-numero" type="number" id="columnas" value="10">
+          <p class="campo-nota">Entre 6 y 12</p>
+
+          <label class="campo-etiqueta" for="filas">Celdas verticales (alto)</label>
+          <input class="campo campo-numero" type="number" id="filas" value="10">
+          <p class="campo-nota">Entre 6 y 12</p>
+        </div>
+
+        <div class="bloque bloque-ancho">
+          <h2 class="bloque-titulo">&#9973; Flota</h2>
+          <p class="bloque-ayuda">Defina la cantidad de barcos de cada tipo.</p>
+
+          <div class="tabla-contenedor">
+            <table class="tabla">
+              <thead>
+                <tr>
+                  <th>Tipo de barco</th>
+                  <th>Tamaño (celdas)</th>
+                  <th>Cantidad (0 - 6)</th>
+                </tr>
+              </thead>
+              <tbody id="cuerpoFlota"></tbody>
+            </table>
+          </div>
+          <p class="aviso">&#9432; Ingrese una cantidad entre 0 y 6 para cada tipo de barco.</p>
+        </div>
+      </div>
+
+      <div class="acciones">
+        <button type="button" class="boton boton-verde" id="btnContinuar">Continuar &#8250;</button>
+      </div>
+    </section>
+
+    <p class="pie">Grandes mares forjan grandes estrategas.</p>
+  </main>
+
+  <script src="/viewsUtils.js"></script>
+  <script type="module" src="/crearBatalla.js"></script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Batalla</title>
+  <link rel="stylesheet" href="/estilos.css">
+  <link rel="stylesheet" href="/batalla.css">
+</head>
+<body>
+  <header class="encabezado">
+    <div class="encabezado-marca">
+      <span class="encabezado-ancla">&#9875;</span>
+      <div>
+        <h1 class="encabezado-titulo">Batalla</h1>
+        <p class="encabezado-subtitulo" id="lugar"></p>
+      </div>
+    </div>
+    <div class="batalla-datos">
+      <span class="batalla-ronda">Ronda <strong id="ronda"></strong></span>
+      <span class="estado" id="estado"></span>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <section class="panel">
+      <div id="tablero" class="batalla-tablero"></div>
+      <div class="batalla-acciones">
+        <button type="button" class="boton boton-azul" id="btnVolver">Volver a la sala de operaciones</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="/viewsUtils.js"></script>
+  <script type="module">
+    import dispatcher from '/CommandDispatcher.js';
+    import SSECommandDispatcher from '/SSECommandDispatcher.js';
+    import BattleShipBoard from '/BattleShipBoard.js';
+
+    // Solo estilo: texto de estado -> clase CSS de la pildora
+    const CLASE_ESTADO = {
+      'Ganada': 'estado-ganada',
+      'Perdida': 'estado-perdida',
+      'En combate': 'estado-en-combate',
+      'En preparación': 'estado-en-preparacion'
+    };
+
+    // Dibuja los dos océanos y las bajas enemigas; también envía los clicks de cada celda.
+    // Tamaño máximo del conjunto de los dos tableros; el componente calcula el de cada celda.
+    new BattleShipBoard(document.getElementById('tablero'), dispatcher, {
+      anchoMaximo: 700,
+      altoMaximo: 520
+    });
+
+    const view = dispatcher.registerView('batalla', {
+      urlInicio: '/Battle/vistaConectada',
+      urlCierre: '/Battle/vistaCerrada',
+      onError: (status, texto) => mostrarMensaje(`Error ${status}: ${texto}`),
+      onException: (msg) => mostrarMensaje(msg)
+    });
+
+    view.handler('datosBatalla', (d) => {
+      document.getElementById('lugar').textContent = d.place;
+      document.getElementById('ronda').textContent = d.round;
+      const estado = document.getElementById('estado');
+      estado.textContent = d.state;
+      estado.className = 'estado ' + (CLASE_ESTADO[d.state] || '');
+    });
+
+    view.handler('navegar', (url) => {
+      window.location.href = url;
+    });
+
+    document.getElementById('btnVolver').addEventListener('click', () => {
+      dispatcher.submit('/Battle/volver', {});
+    });
+
+    dispatcher.startView(view);
+
+    new SSECommandDispatcher('/Battle/registrarSSE', dispatcher,
+      () => mostrarMensaje('Conexión cerrada'));
+  </script>
+</body>
+</html>
